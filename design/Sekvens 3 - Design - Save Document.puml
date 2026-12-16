@@ -6,16 +6,14 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : clickSave()
+u -> v : saveDocument()
 v -> c : saveDocument()
 c -> m : hasFilePath()
 m --> c : true / false
-alt File already saved
+
+alt File path exists
     c -> m : saveDocument()
-    m --> c : saveSuccess()
-    c -> v : showSaveConfirmation()
-    v --> u : showSaveConfirmation()
-else File not saved before
+else No file path
     ref over v, c, m : Save As
 end
 

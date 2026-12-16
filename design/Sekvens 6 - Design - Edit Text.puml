@@ -6,12 +6,9 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : selectText()
-u -> v : clickEdit()
-v -> c : editText(selectedText)
-c -> m : editText(selectedText)
-m --> c : updatedContent
-c -> v : displayDocument(updatedContent)
-v --> u : showUpdatedDocument()
+u -> v : typeText()
+v -> v : updateModel()
+v -> c : editText(newContent)
+c -> m : editText(newContent)
 
 @enduml

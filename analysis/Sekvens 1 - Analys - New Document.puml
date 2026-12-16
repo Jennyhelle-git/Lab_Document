@@ -2,10 +2,19 @@
 title New Document - Analysis
 
 actor "user" as u
-participant "document" as d
+participant "Document" as d
 
-u --> d : handleEvent(new)
-d -> d : createDocument()
-d --> u : showEmptyDocument()
+u -> d : handleEvent(new)
+d -> d : checkUnsavedChanges()
+
+opt Unsaved changes
+    d --> u : showSavePrompt()
+    ref over d : Save (if selected)
+end
+
+opt Continue (not cancelled)
+    d -> d : createDocument()
+    d --> u : showEmptyDocument()
+end
 
 @enduml

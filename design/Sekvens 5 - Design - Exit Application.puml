@@ -6,30 +6,20 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : clickExit()
-v -> c : exitApplication()
+u -> v : exitApplication()
+v -> v : confirmUnsavedChanges()
+v -> c : hasUnsavedChanges()
 c -> m : hasUnsavedChanges()
 m --> c : true / false
+c --> v : true / false
 
-alt No unsaved changes
-    c -> v : closeWindow()
-else Unsaved changes
-    c -> v : showSavePrompt()
+opt Unsaved changes
     v --> u : showSavePrompt()
+    ref over v, c, m : Save (if selected)
+end
 
-    alt Save
-        u -> v : chooseSave()
-        ref over v, c, m : Save
-        opt Save successful
-            c -> v : closeWindow()
-        end
-    else Don't Save
-        u -> v : chooseDontSave()
-        v -> c : discardChanges()
-        c -> v : closeWindow()
-    else Cancel
-        u -> v : chooseCancel()
-    end
+opt Continue (not cancelled)
+    v -> v : dispose()
 end
 
 @enduml

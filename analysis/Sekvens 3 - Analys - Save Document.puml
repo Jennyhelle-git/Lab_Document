@@ -2,14 +2,14 @@
 title Save Document - Analysis
 
 actor "user" as u
-participant "document" as d
+participant "Document" as d
 
-u --> d : handleEvent(save)
+u -> d : handleEvent(save)
 d -> d : checkFilePath()
-alt File already saved
+
+alt File path exists
     d -> d : saveDocument()
-    d --> u : showSaveConfirmation()
-else File not saved before
+else No file path
     ref over d : Save As
 end
 

@@ -4,26 +4,16 @@ title Exit Application - Analysis
 actor "user" as u
 participant "Document" as d
 
-u --> d : handleEvent(exit)
+u -> d : handleEvent(exit)
 d -> d : checkUnsavedChanges()
 
-alt No unsaved changes
-    d --> u : closeApplication()
-else Unsaved changes
+opt Unsaved changes
     d --> u : showSavePrompt()
+    ref over d : Save (if selected)
+end
 
-    alt Save
-        u --> d : chooseSave()
-        ref over d : Save
-        opt Save successful
-            d --> u : closeApplication()
-        end
-    else Don't Save
-        u --> d : chooseDontSave()
-        d --> u : closeApplication()
-    else Cancel
-        u --> d : chooseCancel()
-    end
+opt Continue (not cancelled)
+    d -> d : closeApplication()
 end
 
 @enduml

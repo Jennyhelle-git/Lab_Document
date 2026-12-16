@@ -6,10 +6,22 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : clickNew()
-v -> c : createDocument()
-c -> m : createDocument()
-c -> v : showEmptyDocument()
-v --> u : showEmptyDocument()
+u -> v : newDocument()
+v -> v : confirmUnsavedChanges()
+v -> c : hasUnsavedChanges()
+c -> m : hasUnsavedChanges()
+m --> c : true / false
+c --> v : true / false
+
+opt Unsaved changes
+    v --> u : showSavePrompt()
+    ref over v, c, m : Save (if selected)
+end
+
+opt Continue (not cancelled)
+    v -> c : newDocument()
+    c -> m : createDocument()
+    v -> v : displayDocument("")
+end
 
 @enduml

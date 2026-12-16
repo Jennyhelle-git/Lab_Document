@@ -6,42 +6,28 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : clickOpen()
-v -> c : openDocument()
+u -> v : openDocument()
+v -> v : confirmUnsavedChanges()
+v -> c : hasUnsavedChanges()
 c -> m : hasUnsavedChanges()
 m --> c : true / false
+c --> v : true / false
 
-alt No unsaved changes
-    c -> v : showFileDialog()
+opt Unsaved changes
+    v --> u : showSavePrompt()
+    ref over v, c, m : Save (if selected)
+end
+
+opt Continue (not cancelled)
     v --> u : showFileDialog()
     u -> v : selectFile()
     v -> c : openSelectedFile(filePath)
     c -> m : loadDocument(filePath)
+    v -> c : getContent()
+    c -> m : getContent()
     m --> c : content
-    c -> v : displayDocument(content)
-
-else Unsaved changes
-    c -> v : showSavePrompt()
-    v --> u : showSavePrompt()
-
-    alt Save
-        u -> v : chooseSave()
-        ref over v, c, m : Save
-    else Don't Save
-        u -> v : chooseDontSave()
-    else Cancel
-        u -> v : chooseCancel()
-    end
-
-    opt Save successful or Don't Save
-        c -> v : showFileDialog()
-        v --> u : showFileDialog()
-        u -> v : selectFile()
-        v -> c : openSelectedFile(filePath)
-        c -> m : loadDocument(filePath)
-        m --> c : content
-        c -> v : displayDocument(content)
-    end
+    c --> v : content
+    v -> v : displayDocument(content)
 end
 
 @enduml

@@ -2,70 +2,68 @@
 title Document - Class Diagram - Design MVC
 
 package View {
+
     class DocumentView {
-        +clickNew()
-        +clickOpen()
-        +clickSave()
-        +clickSaveAs()
-        +clickExit()
-        +clickEdit()
-        +clickCut()
-        +clickCopy()
-        +clickPaste()
-        +selectText()
-        +showFileDialog()
-        +showSaveDialog()
-        +showSavePrompt()
-        +selectFile()
-        +selectFileName()
-        +chooseSave()
-        +chooseDontSave()
-        +chooseCancel()
-        +displayDocument(content)
-        +displayEmptyDocument()
-        +showDocument()
-        +showSaveConfirmation()
-        +showUpdatedDocument()
-        +closeWindow()
+        -controller : DocumentController
+        -textArea : JTextArea
+        -updatingText : boolean
+
+        +DocumentView(controller)
+        -createMenuBar()
+        -addMenuItem(menu, name, action)
+        -setupTextListener()
+        -updateModel()
+        -displayDocument(content)
+        -confirmUnsavedChanges() : boolean
+        -newDocument()
+        -openDocument()
+        -saveDocument() : boolean
+        -saveDocumentAs() : boolean
+        -exitApplication()
+        -setupWindowListener()
+        -showError(e)
     }
 }
 
 package Controller {
+
     class DocumentController {
+        -model : DocumentModel
+
+        +DocumentController(model)
         +newDocument()
-        +openDocument()
         +openSelectedFile(filePath)
-        +saveDocument()
+        +saveDocument() : boolean
         +saveDocumentAs(filePath)
-        +exitApplication()
-        +discardChanges()
-        +editText(selectedText)
-        +cutText(selectedText)
-        +copyText(selectedText)
-        +pasteText()
+        +editText(newContent)
+        +getContent() : String
+        +hasUnsavedChanges() : boolean
+        +hasFilePath() : boolean
+        +exitApplication() : boolean
     }
 }
 
 package Model {
+
     class DocumentModel {
         -content : String
-        -fileName : String
+        -filePath : Path
         -modified : boolean
-        -clipboard : String
 
+        +DocumentModel()
         +createDocument()
-        +loadDocument(filePath)
+        +loadDocument(path)
         +saveDocument()
-        +saveDocumentAs(filePath)
-        +getContent()
+        +saveDocumentAs(path)
+        +editText(newContent)
+        +getContent() : String
         +hasFilePath() : boolean
         +hasUnsavedChanges() : boolean
-        +editText(selectedText)
-        +cutText(selectedText)
-        +copyText(selectedText)
-        +pasteText()
+        +getFilePath() : String
     }
 }
+
+DocumentView --|> JFrame
 
 DocumentView --> DocumentController
 DocumentController --> DocumentModel

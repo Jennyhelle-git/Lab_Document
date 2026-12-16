@@ -2,10 +2,10 @@
 title Copy Text - Analysis
 
 actor "user" as u
-participant "document" as d
+participant "Document" as d
 
-u --> d : selectText()
-u --> d : handleEvent(copy)
+u -> d : selectText()
+u -> d : handleEvent(copy)
 d -> d : copyText()
 
 @enduml

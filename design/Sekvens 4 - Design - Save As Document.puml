@@ -6,12 +6,11 @@ participant "DocumentView" as v
 participant "DocumentController" as c
 participant "DocumentModel" as m
 
-u -> v : clickSaveAs()
-v -> u : showSaveDialog()
-u -> v : selectFileName()
+u -> v : saveDocumentAs()
+v --> u : showSaveDialog()
+u -> v : selectFile()
+
 v -> c : saveDocumentAs(filePath)
 c -> m : saveDocumentAs(filePath)
-c -> v : showSaveConfirmation()
-v --> u : showSaveConfirmation()
 
 @enduml

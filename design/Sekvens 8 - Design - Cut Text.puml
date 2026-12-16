@@ -7,11 +7,9 @@ participant "DocumentController" as c
 participant "DocumentModel" as m
 
 u -> v : selectText()
-u -> v : clickCut()
-v -> c : cutText(selectedText)
-c -> m : cutText(selectedText)
-m --> c : updatedContent
-c -> v : displayDocument(updatedContent)
-v --> u : showUpdatedDocument()
+u -> v : cut()
+v -> v : textArea.cut()
+v -> c : editText(newContent)
+c -> m : editText(newContent)
 
 @enduml

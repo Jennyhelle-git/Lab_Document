@@ -2,12 +2,12 @@
 title Save As Document - Analysis
 
 actor "user" as u
-participant "document" as d
+participant "Document" as d
 
-u --> d : handleEvent(saveAs)
+u -> d : handleEvent(saveAs)
 d --> u : showSaveDialog()
-u --> d : selectFileName()
+u -> d : selectFile()
+
 d -> d : saveDocumentAs()
-d --> u : showSaveConfirmation()
 
 @enduml

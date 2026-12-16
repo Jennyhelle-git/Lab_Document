@@ -3,12 +3,9 @@ title Copy Text - Design
 
 actor "user" as u
 participant "DocumentView" as v
-participant "DocumentController" as c
-participant "DocumentModel" as m
 
 u -> v : selectText()
-u -> v : clickCopy()
-v -> c : copyText(selectedText)
-c -> m : copyText(selectedText)
+u -> v : copy()
+v -> v : textArea.copy()
 
 @enduml
