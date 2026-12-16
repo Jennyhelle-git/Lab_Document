@@ -1,0 +1,17 @@
+@startuml
+title Cut Text - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : selectText()
+u -> v : clickCut()
+v -> c : cutText(selectedText)
+c -> m : cutText(selectedText)
+m --> c : updatedContent
+c -> v : displayDocument(updatedContent)
+v --> u : showUpdatedDocument()
+
+@enduml

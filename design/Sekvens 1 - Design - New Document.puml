@@ -1,0 +1,15 @@
+@startuml
+title New Document - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : clickNew()
+v -> c : createDocument()
+c -> m : createDocument()
+c -> v : showEmptyDocument()
+v --> u : showEmptyDocument()
+
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+title New Document - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : handleEvent(new)
+d -> d : createDocument()
+d --> u : showEmptyDocument()
+
+@enduml

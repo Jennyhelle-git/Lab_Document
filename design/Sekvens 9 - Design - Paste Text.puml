@@ -1,0 +1,16 @@
+@startuml
+title Paste Text - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : clickPaste()
+v -> c : pasteText()
+c -> m : pasteText()
+m --> c : updatedContent
+c -> v : displayDocument(updatedContent)
+v --> u : showUpdatedDocument()
+
+@enduml

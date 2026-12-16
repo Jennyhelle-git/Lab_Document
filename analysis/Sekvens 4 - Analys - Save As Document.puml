@@ -1,0 +1,13 @@
+@startuml
+title Save As Document - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : handleEvent(saveAs)
+d --> u : showSaveDialog()
+u --> d : selectFileName()
+d -> d : saveDocumentAs()
+d --> u : showSaveConfirmation()
+
+@enduml

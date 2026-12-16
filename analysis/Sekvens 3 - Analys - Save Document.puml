@@ -1,0 +1,16 @@
+@startuml
+title Save Document - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : handleEvent(save)
+d -> d : checkFilePath()
+alt File already saved
+    d -> d : saveDocument()
+    d --> u : showSaveConfirmation()
+else File not saved before
+    ref over d : Save As
+end
+
+@enduml

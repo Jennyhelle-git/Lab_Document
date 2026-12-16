@@ -1,0 +1,11 @@
+@startuml
+title Copy Text - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : selectText()
+u --> d : handleEvent(copy)
+d -> d : copyText()
+
+@enduml

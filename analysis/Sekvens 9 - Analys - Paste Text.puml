@@ -1,0 +1,11 @@
+@startuml
+title Paste Text - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : handleEvent(paste)
+d -> d : pasteText()
+d --> u : showUpdatedDocument()
+
+@enduml

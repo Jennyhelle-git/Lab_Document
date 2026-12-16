@@ -1,0 +1,35 @@
+@startuml
+title Open Document - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : handleEvent(open)
+d -> d : checkUnsavedChanges()
+
+alt No unsaved changes
+    d --> u : showFileDialog()
+    u --> d : selectFile()
+    d -> d : openDocument()
+    d --> u : showDocument()
+else Unsaved changes
+    d --> u : showSavePrompt()
+
+    alt Save
+        u --> d : chooseSave()
+        ref over d : Save
+    else Don't Save
+        u --> d : chooseDontSave()
+    else Cancel
+        u --> d : chooseCancel()
+    end
+
+    opt Save successful or Don't Save
+        d --> u : showFileDialog()
+        u --> d : selectFile()
+        d -> d : openDocument()
+        d --> u : showDocument()
+    end
+end
+
+@enduml

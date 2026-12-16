@@ -1,0 +1,35 @@
+@startuml
+title Exit Application - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : clickExit()
+v -> c : exitApplication()
+c -> m : hasUnsavedChanges()
+m --> c : true / false
+
+alt No unsaved changes
+    c -> v : closeWindow()
+else Unsaved changes
+    c -> v : showSavePrompt()
+    v --> u : showSavePrompt()
+
+    alt Save
+        u -> v : chooseSave()
+        ref over v, c, m : Save
+        opt Save successful
+            c -> v : closeWindow()
+        end
+    else Don't Save
+        u -> v : chooseDontSave()
+        v -> c : discardChanges()
+        c -> v : closeWindow()
+    else Cancel
+        u -> v : chooseCancel()
+    end
+end
+
+@enduml

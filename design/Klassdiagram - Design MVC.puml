@@ -1,0 +1,73 @@
+@startuml
+title Document - Class Diagram - Design MVC
+
+package View {
+    class DocumentView {
+        +clickNew()
+        +clickOpen()
+        +clickSave()
+        +clickSaveAs()
+        +clickExit()
+        +clickEdit()
+        +clickCut()
+        +clickCopy()
+        +clickPaste()
+        +selectText()
+        +showFileDialog()
+        +showSaveDialog()
+        +showSavePrompt()
+        +selectFile()
+        +selectFileName()
+        +chooseSave()
+        +chooseDontSave()
+        +chooseCancel()
+        +displayDocument(content)
+        +displayEmptyDocument()
+        +showDocument()
+        +showSaveConfirmation()
+        +showUpdatedDocument()
+        +closeWindow()
+    }
+}
+
+package Controller {
+    class DocumentController {
+        +newDocument()
+        +openDocument()
+        +openSelectedFile(filePath)
+        +saveDocument()
+        +saveDocumentAs(filePath)
+        +exitApplication()
+        +discardChanges()
+        +editText(selectedText)
+        +cutText(selectedText)
+        +copyText(selectedText)
+        +pasteText()
+    }
+}
+
+package Model {
+    class DocumentModel {
+        -content : String
+        -fileName : String
+        -modified : boolean
+        -clipboard : String
+
+        +createDocument()
+        +loadDocument(filePath)
+        +saveDocument()
+        +saveDocumentAs(filePath)
+        +getContent()
+        +hasFilePath() : boolean
+        +hasUnsavedChanges() : boolean
+        +editText(selectedText)
+        +cutText(selectedText)
+        +copyText(selectedText)
+        +pasteText()
+    }
+}
+
+DocumentView --> DocumentController
+DocumentController --> DocumentModel
+
+@enduml

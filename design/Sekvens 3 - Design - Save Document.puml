@@ -1,0 +1,22 @@
+@startuml
+title Save Document - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : clickSave()
+v -> c : saveDocument()
+c -> m : hasFilePath()
+m --> c : true / false
+alt File already saved
+    c -> m : saveDocument()
+    m --> c : saveSuccess()
+    c -> v : showSaveConfirmation()
+    v --> u : showSaveConfirmation()
+else File not saved before
+    ref over v, c, m : Save As
+end
+
+@enduml

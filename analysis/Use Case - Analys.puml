@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+
+actor User
+rectangle Document {
+User -- (New Document)
+User -- (Open Document)
+User -- (Save Document)
+User -- (Save As Document)
+User -- (Exit Application)
+User -- (Edit Text)
+User -- (Copy Text)
+User -- (Cut Text)
+User -- (Paste Text)
+(Save Document) .> (Save As Document) : <<include>>
+}
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+title Edit Text - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : selectText()
+u --> d : handleEvent(edit)
+d -> d : editText()
+d --> u : showUpdatedDocument()
+
+@enduml

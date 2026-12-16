@@ -1,0 +1,18 @@
+@startuml
+title Document - Class Diagram - Analysis
+
+class Document {
+    content
+    fileName
+    open()
+    newDocument()
+    save()
+    saveAs()
+    exit()
+    edit()
+    copy()
+    cut()
+    paste()
+}
+
+@enduml

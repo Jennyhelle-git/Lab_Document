@@ -1,0 +1,17 @@
+@startuml
+title Edit Text - Design
+
+actor "user" as u
+participant "DocumentView" as v
+participant "DocumentController" as c
+participant "DocumentModel" as m
+
+u -> v : selectText()
+u -> v : clickEdit()
+v -> c : editText(selectedText)
+c -> m : editText(selectedText)
+m --> c : updatedContent
+c -> v : displayDocument(updatedContent)
+v --> u : showUpdatedDocument()
+
+@enduml

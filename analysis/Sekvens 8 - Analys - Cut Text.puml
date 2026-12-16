@@ -1,0 +1,12 @@
+@startuml
+title Cut Text - Analysis
+
+actor "user" as u
+participant "document" as d
+
+u --> d : selectText()
+u --> d : handleEvent(cut)
+d -> d : cutText()
+d --> u : showUpdatedDocument()
+
+@enduml
